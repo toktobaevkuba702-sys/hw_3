@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин одежды</title>
+</head>
+<body>
+
+<h1>Магазин одежды</h1>
+
+{% for cloth in clothes %}
+    <hr>
+
+    <h2>{{ cloth.name }}</h2>
+    <p>Цена: {{ cloth.price }}</p>
+
+    <h3>Покупатели:</h3>
+    {% for buyer in cloth.buyers.all %}
+        <p>{{ buyer.name }}</p>
+    {% empty %}
+        <p>Покупателей пока нет</p>
+    {% endfor %}
+
+    <h3>Комментарии:</h3>
+    {% for comment in cloth.comments.all %}
+        <p>{{ comment.text }} — Оценка: {{ comment.rating }}</p>
+    {% empty %}
+        <p>Комментариев пока нет</p>
+    {% endfor %}
+
+    <p>Средняя оценка: {{ cloth.average_rating|default:"Нет оценок"|floatformat:1 }}</p>
+
+    <h3>Штрихкод:</h3>
+    {% if cloth.tag %}
+        <p>{{ cloth.tag.barcode }}</p>
+    {% endif %}
+
+{% endfor %}
+
+</body>
+</html>
